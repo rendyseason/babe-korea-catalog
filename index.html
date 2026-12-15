@@ -243,30 +243,18 @@
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
-      max-width: 860px;
+      max-width: 760px;
       box-shadow: 0 12px 24px rgba(0, 0, 0, 0.16);
     }
 
     .search-input {
-      flex: 1.6;
-      min-width: 180px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 9px 12px;
-      font-size: 14px;
-      color: var(--text);
-      outline: none;
-    }
-
-    .region-select {
       flex: 1;
-      min-width: 150px;
+      min-width: 200px;
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 9px 12px;
       font-size: 14px;
       color: var(--text);
-      background: #fff;
       outline: none;
     }
 
@@ -768,17 +756,6 @@
           placeholder="Search iPhone, Galaxy, rice cooker, mini fridge..."
           oninput="renderProducts()"
         />
-        <select id="regionSelect" class="region-select" onchange="renderProducts()">
-          <option value="ALL">All South Korea (전국)</option>
-          <option value="Seoul">Seoul (서울)</option>
-          <option value="Gyeonggi">Gyeonggi (경기)</option>
-          <option value="Incheon">Incheon (인천)</option>
-          <option value="Busan">Busan (부산)</option>
-          <option value="Daegu">Daegu (대구)</option>
-          <option value="Daejeon">Daejeon (대전)</option>
-          <option value="Gwangju">Gwangju (광주)</option>
-          <option value="Ulsan">Ulsan (울산)</option>
-        </select>
         <button type="button" class="btn btn-primary" onclick="loadProducts()">Refresh</button>
       </div>
     </div>
@@ -1029,7 +1006,6 @@
     function resetFilters() {
       selectedCategory = "ALL";
       document.getElementById("searchInput").value = "";
-      document.getElementById("regionSelect").value = "ALL";
       document.querySelectorAll(".cat-btn").forEach((btn) => {
         btn.classList.toggle("active", btn.dataset.cat === "ALL");
       });
@@ -1265,11 +1241,9 @@
 
     function renderProducts() {
       const query = (document.getElementById("searchInput").value || "").trim().toLowerCase();
-      const region = document.getElementById("regionSelect").value;
 
       const filtered = allProducts.filter((item) => {
         const matchCat = selectedCategory === "ALL" || item.category === selectedCategory;
-        const matchRegion = region === "ALL" || (item.location_region || "").toLowerCase() === region.toLowerCase();
         const haystack = [
           item.title_en,
           item.title,
@@ -1285,7 +1259,7 @@
           .join(" ")
           .toLowerCase();
         const matchQuery = !query || haystack.includes(query);
-        return matchCat && matchRegion && matchQuery;
+        return matchCat && matchQuery;
       });
 
       document.getElementById("itemCount").textContent = `${filtered.length} items`;
