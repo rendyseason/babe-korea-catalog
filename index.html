@@ -755,8 +755,9 @@
           class="search-input"
           placeholder="Search iPhone, Galaxy, rice cooker, mini fridge..."
           oninput="renderProducts()"
+          onkeydown="if (event.key === 'Enter') { event.preventDefault(); renderProducts(); }"
         />
-        <button type="button" class="btn btn-primary" onclick="loadProducts()">Refresh</button>
+        <button type="button" class="btn btn-primary" onclick="renderProducts()">Search</button>
       </div>
     </div>
   </section>
