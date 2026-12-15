@@ -1,0 +1,1473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BABE KOREA — Official Secondhand Catalog in South Korea</title>
+  <style>
+    :root {
+      --red: #dc2626;
+      --red-dark: #991b1b;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --emerald: #059669;
+      --emerald-bg: #ecfdf5;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Malgun Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    .topbar {
+      background: #111827;
+      color: #f9fafb;
+      font-size: 12px;
+      padding: 7px 16px;
+    }
+
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-red {
+      background: var(--red);
+      color: #fff;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      letter-spacing: 0.4px;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: #374151;
+      color: #e5e7eb;
+    }
+
+    .status-badge.live {
+      background: #064e3b;
+      color: #6ee7b7;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #fbbf24;
+    }
+
+    .status-badge.live .status-dot {
+      background: #34d399;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--red);
+      color: #fff;
+      font-weight: 800;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .brand-name {
+      font-weight: 800;
+      font-size: 17px;
+      letter-spacing: 0.3px;
+    }
+
+    .verified-pill {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover {
+      background: #f1f5f9;
+    }
+
+    .btn-primary {
+      background: var(--red);
+      border-color: var(--red);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--red-dark);
+    }
+
+    .btn-wa {
+      background: #16a34a;
+      border-color: #16a34a;
+      color: #fff;
+      padding: 12px 16px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .btn-wa:hover {
+      background: #15803d;
+    }
+
+    .hero {
+      background: linear-gradient(120deg, #b91c1c 0%, #dc2626 55%, #ef4444 100%);
+      color: #fff;
+      padding: 28px 16px;
+    }
+
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .hero h1 {
+      font-size: clamp(22px, 4vw, 36px);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 8px;
+      max-width: 780px;
+    }
+
+    .hero p {
+      font-size: 14px;
+      color: #fee2e2;
+      max-width: 740px;
+      margin-bottom: 18px;
+    }
+
+    .search-box {
+      background: var(--surface);
+      padding: 8px;
+      border-radius: 12px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      max-width: 860px;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.16);
+    }
+
+    .search-input {
+      flex: 1.6;
+      min-width: 180px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 14px;
+      color: var(--text);
+      outline: none;
+    }
+
+    .region-select {
+      flex: 1;
+      min-width: 150px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 14px;
+      color: var(--text);
+      background: #fff;
+      outline: none;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 18px 12px 48px;
+    }
+
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .category-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .cat-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .cat-btn.active {
+      background: var(--red);
+      border-color: var(--red);
+      color: #fff;
+    }
+
+    .item-count {
+      font-size: 12.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: #cbd5e1;
+      box-shadow: 0 8px 16px rgba(15, 23, 42, 0.08);
+    }
+
+    .thumb-wrap {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      background: #f1f5f9;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .thumb-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 12px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .card-body {
+      padding: 9px 10px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .card-price {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    .card-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      word-break: break-word;
+    }
+
+    .gallery-stage {
+      position: relative;
+      margin-bottom: 10px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #0f172a;
+      aspect-ratio: 4 / 3;
+      min-height: 280px;
+      max-height: 62vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gallery-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      cursor: zoom-in;
+      display: block;
+    }
+
+    .nav-arrow-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: rgba(15, 23, 42, 0.78);
+      color: #fff;
+      font-size: 24px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 10;
+      transition: background 0.15s ease;
+    }
+
+    .nav-arrow-btn:hover {
+      background: rgba(220, 38, 38, 0.92);
+    }
+
+    .nav-arrow-btn.prev {
+      left: 10px;
+    }
+
+    .nav-arrow-btn.next {
+      right: 10px;
+    }
+
+    .photo-counter {
+      position: absolute;
+      left: 10px;
+      bottom: 10px;
+      background: rgba(15, 23, 42, 0.82);
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      z-index: 10;
+    }
+
+    .fullscreen-trigger {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      background: rgba(15, 23, 42, 0.82);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      z-index: 10;
+    }
+
+    .fullscreen-trigger:hover {
+      background: var(--red);
+    }
+
+    .gallery-thumbs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+    }
+
+    .gallery-thumb-btn {
+      width: 68px;
+      height: 68px;
+      flex: 0 0 68px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 2px solid var(--border);
+      background: #f1f5f9;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    .gallery-thumb-btn.active {
+      border-color: var(--red);
+    }
+
+    .gallery-thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .detail-desc {
+      font-size: 13.5px;
+      color: var(--text);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      white-space: pre-line;
+      line-height: 1.6;
+    }
+
+    .empty-state {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      padding: 40px 20px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border-radius: 14px;
+      max-width: 560px;
+      width: 100%;
+      max-height: 92dvh;
+      overflow-y: auto;
+      padding: 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.28);
+    }
+
+    .modal.modal-full {
+      max-width: 960px;
+      width: 100%;
+      height: 94dvh;
+      max-height: 94dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal.modal-full .modal-body-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-title {
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    .close-btn {
+      background: #f1f5f9;
+      border: none;
+      border-radius: 8px;
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+      color: var(--text);
+      padding: 6px 10px;
+      flex-shrink: 0;
+    }
+
+    .close-btn:hover {
+      background: #e2e8f0;
+    }
+
+    .lightbox-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.96);
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      z-index: 80;
+      padding: 14px;
+    }
+
+    .lightbox-backdrop.open {
+      display: flex;
+    }
+
+    .lightbox-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #f8fafc;
+      gap: 12px;
+    }
+
+    .lightbox-stage {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 10px 0;
+    }
+
+    .lightbox-stage img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 8px;
+      user-select: none;
+    }
+
+    .lightbox-thumbs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      justify-content: center;
+      padding-top: 6px;
+    }
+
+    @media (max-width: 780px) {
+      .detail-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .modal-backdrop {
+        padding: 0;
+      }
+
+      .modal,
+      .modal.modal-full {
+        width: 100vw;
+        max-width: 100vw;
+        height: 100dvh;
+        max-height: 100dvh;
+        border-radius: 0;
+        padding: 14px;
+      }
+
+      .gallery-stage {
+        aspect-ratio: 1 / 1;
+        min-height: 250px;
+        max-height: 52dvh;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .search-box {
+        flex-direction: column;
+      }
+
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .card-body {
+        padding: 8px;
+      }
+
+      .card-price {
+        font-size: 13.5px;
+      }
+
+      .card-title {
+        font-size: 12.5px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <span class="pill-red">BABE KOREA CATALOG</span>
+        <span id="statusBadge" class="status-badge">
+          <span class="status-dot"></span>
+          <span id="statusText">Connecting Cloud...</span>
+        </span>
+      </div>
+      <div>Official Secondhand Catalog in South Korea</div>
+    </div>
+  </div>
+
+  <header>
+    <div class="header-inner">
+      <a class="brand" href="#" onclick="resetFilters(); return false;">
+        <div class="brand-logo">BK</div>
+        <div>
+          <div class="brand-title-row">
+            <span class="brand-name">BABE KOREA</span>
+            <span class="verified-pill">Official</span>
+          </div>
+          <div class="brand-sub">Verified Secondhand Catalog • South Korea</div>
+        </div>
+      </a>
+
+      <div class="header-actions">
+        <a
+          id="headerChatWaBtn"
+          href="https://wa.me/821081888021?text=Hello%20BABE%20KOREA%20Admin%2C%20I%20would%20like%20to%20ask%20about%20items%20in%20the%20catalog."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary"
+        >
+          Chat Admin
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <h1>Verified Secondhand Items Across South Korea</h1>
+      <p>
+        Browse checked smartphones, gadgets, home appliances, room essentials, mobility gear, and seasonal items ready for pickup or delivery in Korea.
+      </p>
+
+      <div class="search-box">
+        <input
+          type="text"
+          id="searchInput"
+          class="search-input"
+          placeholder="Search iPhone, Galaxy, rice cooker, mini fridge..."
+          oninput="renderProducts()"
+        />
+        <select id="regionSelect" class="region-select" onchange="renderProducts()">
+          <option value="ALL">All South Korea (전국)</option>
+          <option value="Seoul">Seoul (서울)</option>
+          <option value="Gyeonggi">Gyeonggi (경기)</option>
+          <option value="Incheon">Incheon (인천)</option>
+          <option value="Busan">Busan (부산)</option>
+          <option value="Daegu">Daegu (대구)</option>
+          <option value="Daejeon">Daejeon (대전)</option>
+          <option value="Gwangju">Gwangju (광주)</option>
+          <option value="Ulsan">Ulsan (울산)</option>
+        </select>
+        <button type="button" class="btn btn-primary" onclick="loadProducts()">Refresh</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="filter-bar">
+      <div class="category-tabs" id="categoryTabs">
+        <button type="button" class="cat-btn active" data-cat="ALL" onclick="selectCategory('ALL')">All Items</button>
+        <button type="button" class="cat-btn" data-cat="Gadgets & Phones" onclick="selectCategory('Gadgets & Phones')">Gadgets &amp; Phones</button>
+        <button type="button" class="cat-btn" data-cat="Appliances" onclick="selectCategory('Appliances')">Appliances</button>
+        <button type="button" class="cat-btn" data-cat="Furniture & Room" onclick="selectCategory('Furniture & Room')">Furniture &amp; Room</button>
+        <button type="button" class="cat-btn" data-cat="Mobility & Bikes" onclick="selectCategory('Mobility & Bikes')">Mobility &amp; Bikes</button>
+        <button type="button" class="cat-btn" data-cat="Winter & Fashion" onclick="selectCategory('Winter & Fashion')">Winter &amp; Fashion</button>
+      </div>
+      <div class="item-count" id="itemCount">0 items</div>
+    </div>
+
+    <div class="grid" id="productGrid"></div>
+  </main>
+
+  <div class="modal-backdrop" id="detailModal" onclick="handleBackdropClick(event, 'detailModal')">
+    <div class="modal modal-full">
+      <div class="modal-header">
+        <div class="modal-title" id="detailTitle">Item Details</div>
+        <button type="button" class="close-btn" onclick="closeModal('detailModal')">&times;</button>
+      </div>
+      <div id="detailContent" class="modal-body-scroll"></div>
+    </div>
+  </div>
+
+  <div class="lightbox-backdrop" id="photoLightbox" onclick="handleLightboxBackdrop(event)">
+    <div class="lightbox-top">
+      <div id="lightboxTitle" style="font-size:14px; font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;"></div>
+      <div style="display:flex; align-items:center; gap:10px; flex-shrink:0;">
+        <span id="lightboxCounter" style="font-size:12.5px; font-weight:700;">1 / 1</span>
+        <button type="button" class="close-btn" onclick="closeLightbox()">&times;</button>
+      </div>
+    </div>
+
+    <div class="lightbox-stage" id="lightboxStage">
+      <button type="button" class="nav-arrow-btn prev" onclick="stepPhoto(-1, event)" aria-label="Previous photo">&#8249;</button>
+      <img id="lightboxImg" src="" alt="" referrerpolicy="no-referrer" />
+      <button type="button" class="nav-arrow-btn next" onclick="stepPhoto(1, event)" aria-label="Next photo">&#8250;</button>
+    </div>
+
+    <div class="lightbox-thumbs" id="lightboxThumbs"></div>
+  </div>
+
+  <script>
+    const SUPABASE_URL = "https://qjfmssnifbptxwtznvmv.supabase.co";
+    const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFqZm1zc25pZmJwdHh3dHpudm12Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzMTI4NTYsImV4cCI6MjExMTg4ODg1Nn0.fEOU3yFUX2UosMBj5_hdfkKNq5nXPnMV_XG6Iodwq-A";
+    const WHATSAPP_NUMBER = "821081888021";
+
+    const REST_HEADERS = {
+      apikey: SUPABASE_KEY,
+      Authorization: `Bearer ${SUPABASE_KEY}`,
+      "Content-Type": "application/json"
+    };
+
+    function buildAdminWhatsAppUrl() {
+      const text = "Hello BABE KOREA Admin, I would like to ask about items in the catalog.";
+      return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+    }
+
+    function getDisplayTitle(item) {
+      return (item.title_en || item.title || "").trim();
+    }
+
+    function buildWhatsAppUrl(item, displayTitle, urls) {
+      const priceText = formatKrw(item.price_krw);
+      const codeText = item.bunjang_id ? ` (ID: ${item.bunjang_id})` : "";
+      const photoLine = urls && urls.length ? `\nPhoto: ${urls[0]}` : "";
+      const text = `Hello BABE KOREA, I want to order:\n- Item: ${displayTitle}${codeText}\n- Price: ${priceText}${photoLine}`;
+      return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+    }
+
+    function tryParseDictString(rawText) {
+      const s = String(rawText || "").trim();
+      if (!s.startsWith("{") || !s.endsWith("}")) return null;
+
+      try {
+        return JSON.parse(s);
+      } catch (_) {}
+
+      try {
+        const normalized = s
+          .replace(/\bNone\b/g, "null")
+          .replace(/\bTrue\b/g, "true")
+          .replace(/\bFalse\b/g, "false")
+          .replace(/(^|[\{\[\s:,])'([^'\\]*(?:\\.[^'\\]*)*)'/g, (_, prefix, inner) => {
+            const escaped = inner.replace(/"/g, '\\"');
+            return `${prefix}"${escaped}"`;
+          });
+        return JSON.parse(normalized);
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function renderStructuredDescription(obj) {
+      if (!obj || typeof obj !== "object") return "";
+      const lines = [];
+
+      const ucd = obj["Unit Condition Details"] || obj["unit_condition_details"] || obj;
+      if (ucd && typeof ucd === "object") {
+        lines.push("Unit Condition Details:");
+        const fieldOrder = [
+          "Product Name",
+          "Storage Capacity",
+          "Battery Efficiency",
+          "Warranty Period",
+          "Contract Discount",
+          "Included Accessories",
+          "Detailed Description",
+          "Transaction Methods"
+        ];
+        for (const key of fieldOrder) {
+          const val = ucd[key];
+          if (val !== undefined && val !== null && String(val).trim() !== "") {
+            lines.push(`- ${key}: ${String(val).trim()}`);
+          }
+        }
+        for (const [k, v] of Object.entries(ucd)) {
+          if (!fieldOrder.includes(k) && v !== undefined && v !== null && String(v).trim() !== "") {
+            if (Array.isArray(v)) {
+              v.forEach((entry) => {
+                if (String(entry).trim()) lines.push(`- ${String(entry).trim()}`);
+              });
+            } else if (typeof v === "object") {
+              lines.push(`- ${k}: ${JSON.stringify(v)}`);
+            } else {
+              lines.push(`- ${k}: ${String(v).trim()}`);
+            }
+          }
+        }
+      }
+
+      const notes = obj["Notes"] || obj["notes"] || [];
+      if (Array.isArray(notes) && notes.length) {
+        for (const n of notes) {
+          const cleanNote = String(n || "").trim();
+          if (!cleanNote) continue;
+          lines.push(cleanNote.startsWith("◎") || cleanNote.startsWith("-") ? cleanNote : `- ${cleanNote}`);
+        }
+      } else {
+        const hasExchange = lines.some((l) => l.includes("change of mind"));
+        const hasLoss = lines.some((l) => l.includes("loss, theft"));
+        const hasActual = lines.some((l) => l.includes("actual images"));
+        if (!hasExchange) lines.push("- ◎ Exchanges or refunds due to simple change of mind are not accepted");
+        if (!hasLoss) lines.push("- ◎ Not responsible for loss, theft, or water damage");
+        if (!hasActual) lines.push("- ◎ All device photos are actual images, and all functions are normal (defective products will be specified)");
+      }
+
+      lines.push("");
+      lines.push("SHIPPING & DELIVERY INFO:");
+      lines.push("Shipped securely via Post Office Courier (우체국택배) / LOGEN 택배.");
+      lines.push("Weekday payment before 5:00 PM guarantees same-day shipping!");
+      lines.push("");
+      lines.push("ORDER NOW – IMMEDIATELY CONTACT US:");
+      lines.push("KakaoTalk ID: babekorea1");
+
+      return lines.join("\n").trim();
+    }
+
+    function formatBabeKoreaFallback(rawText) {
+      const cleaned = String(rawText || "").trim();
+      if (!cleaned) return "";
+      if (cleaned.includes("Unit Condition Details:")) {
+        return cleaned;
+      }
+
+      const parts = cleaned
+        .replace(/^\s*\d{3,5}\s*▶\s*/, "")
+        .split("▶")
+        .map((p) => p.trim())
+        .filter(Boolean);
+
+      const lines = ["Unit Condition Details:"];
+      for (const p of parts) {
+        lines.push(`- ${p}`);
+      }
+      lines.push("- ◎ Exchanges or refunds due to simple change of mind are not accepted");
+      lines.push("- ◎ Not responsible for loss, theft, or water damage");
+      lines.push("- ◎ All device photos are actual images, and all functions are normal (defective products will be specified)");
+      lines.push("");
+      lines.push("SHIPPING & DELIVERY INFO:");
+      lines.push("Shipped securely via Post Office Courier (우체국택배) / LOGEN 택배.");
+      lines.push("Weekday payment before 5:00 PM guarantees same-day shipping!");
+      lines.push("");
+      lines.push("ORDER NOW – IMMEDIATELY CONTACT US:");
+      lines.push("KakaoTalk ID: babekorea1");
+
+      return lines.join("\n").trim();
+    }
+
+    function formatDescriptionDisplay(item) {
+      const enText = (item.description_en || "").trim();
+      if (enText) {
+        const parsedObj = tryParseDictString(enText);
+        if (parsedObj) {
+          return renderStructuredDescription(parsedObj);
+        }
+        return enText;
+      }
+      return formatBabeKoreaFallback(item.description_kr || item.description_id || "");
+    }
+
+    function parseTimestamp(val) {
+      if (!val) return 0;
+      const t = Date.parse(val);
+      return Number.isNaN(t) ? 0 : t;
+    }
+
+    function sortNewestFirst(rows) {
+      return [...rows].sort((a, b) => {
+        const bSrc = parseTimestamp(b.source_updated_at);
+        const aSrc = parseTimestamp(a.source_updated_at);
+        if (bSrc !== aSrc) return bSrc - aSrc;
+
+        const bTime = Math.max(parseTimestamp(b.updated_at), parseTimestamp(b.created_at));
+        const aTime = Math.max(parseTimestamp(a.updated_at), parseTimestamp(a.created_at));
+        if (bTime !== aTime) return bTime - aTime;
+
+        const bNum = Number(String(b.bunjang_id || "").replace(/\D+/g, "")) || 0;
+        const aNum = Number(String(a.bunjang_id || "").replace(/\D+/g, "")) || 0;
+        if (bNum !== aNum) return bNum - aNum;
+
+        return String(b.id || "").localeCompare(String(a.id || ""));
+      });
+    }
+
+    let selectedCategory = "ALL";
+    let allProducts = [];
+    let activeDetailUrls = [];
+    let activePhotoIndex = 0;
+    let activeDetailTitle = "";
+    let touchStartX = 0;
+
+    function selectCategory(cat) {
+      selectedCategory = cat;
+      document.querySelectorAll(".cat-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.cat === cat);
+      });
+      renderProducts();
+    }
+
+    function resetFilters() {
+      selectedCategory = "ALL";
+      document.getElementById("searchInput").value = "";
+      document.getElementById("regionSelect").value = "ALL";
+      document.querySelectorAll(".cat-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.cat === "ALL");
+      });
+      renderProducts();
+    }
+
+    function formatKrw(amount) {
+      const num = Number(amount || 0);
+      return num.toLocaleString("en-US") + "원";
+    }
+
+    function isImgbbHost(url) {
+      return /^https?:\/\/(?:i\.)?ibb\.co\//i.test(String(url || ""));
+    }
+
+    function isBrokenImgbbSuffix(url) {
+      return /-jpg\.jpg(\?.*)?$/i.test(String(url || ""));
+    }
+
+    function isSupabaseStorageUrl(url) {
+      return /\/storage\/v1\/object\/public\//i.test(String(url || ""));
+    }
+
+    function normalizeImageUrls(rawUrls) {
+      let list = [];
+      if (Array.isArray(rawUrls)) {
+        list = rawUrls;
+      } else if (typeof rawUrls === "string" && rawUrls.trim()) {
+        const trimmed = rawUrls.trim();
+        if (trimmed.startsWith("[")) {
+          try {
+            const parsed = JSON.parse(trimmed);
+            if (Array.isArray(parsed)) list = parsed;
+          } catch (_) {
+            list = trimmed.split(/[\s,]+/);
+          }
+        } else {
+          list = trimmed.split(/[\s,]+/);
+        }
+      }
+
+      const cleaned = list
+        .map((u) => String(u || "").trim().replace(/^["']+|["']+$/g, ""))
+        .filter((u) => /^https?:\/\//i.test(u));
+
+      const unique = [...new Set(cleaned)];
+
+      return unique.filter((u) => isSupabaseStorageUrl(u) && !isImgbbHost(u) && !isBrokenImgbbSuffix(u));
+    }
+
+    function renderImageMarkup(urls, altText, styleAttr = "", imgId = "", extraAttrs = "") {
+      if (!urls.length) {
+        return `<div class="thumb-placeholder"><span>No photo available</span></div>`;
+      }
+      const encodedList = encodeURIComponent(JSON.stringify(urls));
+      const stylePart = styleAttr ? ` style="${styleAttr}"` : "";
+      const idPart = imgId ? ` id="${escapeAttr(imgId)}"` : "";
+      const extraPart = extraAttrs ? ` ${extraAttrs}` : "";
+      return `
+        <img${idPart}
+          src="${escapeHtml(urls[0])}"
+          data-fallbacks="${encodedList}"
+          data-idx="0"
+          alt="${escapeHtml(altText)}"
+          referrerpolicy="no-referrer"
+          loading="lazy"${stylePart}${extraPart}
+          onerror="handleImageError(this)"
+        />
+      `;
+    }
+
+    function handleImageError(imgEl) {
+      try {
+        const urls = JSON.parse(decodeURIComponent(imgEl.dataset.fallbacks || "[]"));
+        const nextIdx = Number(imgEl.dataset.idx || 0) + 1;
+        if (nextIdx < urls.length) {
+          imgEl.dataset.idx = String(nextIdx);
+          imgEl.src = urls[nextIdx];
+          return;
+        }
+      } catch (_) {}
+      const parent = imgEl.parentElement;
+      if (parent) {
+        parent.innerHTML = `<div class="thumb-placeholder"><span>No photo available</span></div>`;
+      }
+    }
+
+    function syncPhotoUI() {
+      if (!activeDetailUrls.length) return;
+      const total = activeDetailUrls.length;
+      activePhotoIndex = ((activePhotoIndex % total) + total) % total;
+      const currentUrl = activeDetailUrls[activePhotoIndex];
+
+      const mainImg = document.getElementById("detailMainImg");
+      if (mainImg) {
+        mainImg.src = currentUrl;
+      }
+
+      const counterEl = document.getElementById("detailPhotoCounter");
+      if (counterEl) {
+        counterEl.textContent = `${activePhotoIndex + 1} / ${total}`;
+      }
+
+      document.querySelectorAll("#detailThumbs .gallery-thumb-btn").forEach((b, i) => {
+        b.classList.toggle("active", i === activePhotoIndex);
+        if (i === activePhotoIndex) {
+          b.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+        }
+      });
+
+      const lbImg = document.getElementById("lightboxImg");
+      if (lbImg) {
+        lbImg.src = currentUrl;
+        lbImg.alt = `${activeDetailTitle} #${activePhotoIndex + 1}`;
+      }
+
+      const lbCounter = document.getElementById("lightboxCounter");
+      if (lbCounter) {
+        lbCounter.textContent = `${activePhotoIndex + 1} / ${total}`;
+      }
+
+      document.querySelectorAll("#lightboxThumbs .gallery-thumb-btn").forEach((b, i) => {
+        b.classList.toggle("active", i === activePhotoIndex);
+        if (i === activePhotoIndex) {
+          b.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+        }
+      });
+    }
+
+    function selectDetailPhoto(index, event) {
+      if (event) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+      activePhotoIndex = Number(index) || 0;
+      syncPhotoUI();
+    }
+
+    function stepPhoto(delta, event) {
+      if (event) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+      if (!Array.isArray(activeDetailUrls) || activeDetailUrls.length <= 1) return;
+      const total = activeDetailUrls.length;
+      activePhotoIndex = (activePhotoIndex + delta + total) % total;
+      syncPhotoUI();
+    }
+
+    function handleStageClick(event) {
+      if (event.target && event.target.closest(".nav-arrow-btn, .photo-counter, .fullscreen-trigger")) {
+        return;
+      }
+      openLightbox(activePhotoIndex);
+    }
+
+    function openLightbox(index = activePhotoIndex) {
+      if (!activeDetailUrls.length) return;
+      activePhotoIndex = index;
+      document.getElementById("lightboxTitle").textContent = activeDetailTitle;
+
+      const thumbsBox = document.getElementById("lightboxThumbs");
+      thumbsBox.innerHTML =
+        activeDetailUrls.length > 1
+          ? activeDetailUrls
+              .map(
+                (u, i) => `
+                  <button type="button" class="gallery-thumb-btn${i === activePhotoIndex ? " active" : ""}" onclick="selectDetailPhoto(${i}, event)">
+                    <img src="${escapeHtml(u)}" alt="${escapeHtml(activeDetailTitle)} #${i + 1}" referrerpolicy="no-referrer" loading="lazy" />
+                  </button>
+                `
+              )
+              .join("")
+          : "";
+
+      syncPhotoUI();
+      document.getElementById("photoLightbox").classList.add("open");
+    }
+
+    function closeLightbox() {
+      document.getElementById("photoLightbox").classList.remove("open");
+    }
+
+    function handleLightboxBackdrop(event) {
+      if (event.target && event.target.id === "photoLightbox") {
+        closeLightbox();
+      }
+    }
+
+    function setCloudStatus(isLive, label) {
+      const badge = document.getElementById("statusBadge");
+      const text = document.getElementById("statusText");
+      badge.classList.toggle("live", isLive);
+      text.textContent = label;
+    }
+
+    async function fetchProductsWithSortFallback() {
+      const base = `${SUPABASE_URL}/rest/v1/products?status=in.(AVAILABLE,RESERVED)`;
+      const urls = [
+        `${base}&order=source_updated_at.desc.nullslast,created_at.desc.nullslast`,
+        `${base}&order=created_at.desc.nullslast`,
+        base
+      ];
+
+      let lastErr = null;
+      for (const u of urls) {
+        try {
+          const res = await fetch(u, { headers: REST_HEADERS });
+          if (res.ok) {
+            return await res.json();
+          }
+          lastErr = new Error(`HTTP ${res.status}`);
+        } catch (e) {
+          lastErr = e;
+        }
+      }
+      throw lastErr || new Error("Failed to fetch products");
+    }
+
+    async function loadProducts() {
+      setCloudStatus(false, "Syncing Cloud...");
+      try {
+        const rows = await fetchProductsWithSortFallback();
+        allProducts = Array.isArray(rows) ? sortNewestFirst(rows) : [];
+        setCloudStatus(true, "Cloud Live");
+        renderProducts();
+      } catch (err) {
+        console.error("Load products failed:", err);
+        setCloudStatus(false, "Offline / Check SQL");
+        renderProducts();
+      }
+    }
+
+    function renderProducts() {
+      const query = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+      const region = document.getElementById("regionSelect").value;
+
+      const filtered = allProducts.filter((item) => {
+        const matchCat = selectedCategory === "ALL" || item.category === selectedCategory;
+        const matchRegion = region === "ALL" || (item.location_region || "").toLowerCase() === region.toLowerCase();
+        const haystack = [
+          item.title_en,
+          item.title,
+          item.bunjang_id,
+          item.category,
+          item.location_region,
+          item.condition_grade,
+          item.description_en,
+          item.description_id,
+          item.description_kr
+        ]
+          .filter(Boolean)
+          .join(" ")
+          .toLowerCase();
+        const matchQuery = !query || haystack.includes(query);
+        return matchCat && matchRegion && matchQuery;
+      });
+
+      document.getElementById("itemCount").textContent = `${filtered.length} items`;
+      const grid = document.getElementById("productGrid");
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1;">No items match your current filter.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered
+        .map((item) => {
+          const displayTitle = getDisplayTitle(item);
+          const urls = normalizeImageUrls(item.image_urls);
+
+          return `
+            <article class="card" onclick="openDetailModal('${escapeAttr(item.id)}')">
+              <div class="thumb-wrap">
+                ${renderImageMarkup(urls, displayTitle)}
+              </div>
+              <div class="card-body">
+                <div class="card-price">${formatKrw(item.price_krw)}</div>
+                <div class="card-title">${escapeHtml(displayTitle)}</div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    function openDetailModal(productId) {
+      const item = allProducts.find((p) => String(p.id) === String(productId));
+      if (!item) return;
+
+      const displayTitle = getDisplayTitle(item);
+      const urls = normalizeImageUrls(item.image_urls);
+      activeDetailUrls = urls;
+      activePhotoIndex = 0;
+      activeDetailTitle = displayTitle;
+      const desc = formatDescriptionDisplay(item);
+      const waHref = buildWhatsAppUrl(item, displayTitle, urls);
+
+      const navButtonsHtml =
+        urls.length > 1
+          ? `
+            <button type="button" class="nav-arrow-btn prev" onclick="stepPhoto(-1, event)" aria-label="Previous photo">&#8249;</button>
+            <button type="button" class="nav-arrow-btn next" onclick="stepPhoto(1, event)" aria-label="Next photo">&#8250;</button>
+          `
+          : "";
+
+      const counterAndFullBtn = urls.length
+        ? `
+          <span class="photo-counter" id="detailPhotoCounter">1 / ${urls.length}</span>
+          <button type="button" class="fullscreen-trigger" onclick="openLightbox(activePhotoIndex)">Full Photo</button>
+        `
+        : "";
+
+      const thumbsHtml =
+        urls.length > 1
+          ? `<div class="gallery-thumbs" id="detailThumbs">${urls
+              .map(
+                (u, idx) => `
+                  <button type="button" class="gallery-thumb-btn${idx === 0 ? " active" : ""}" onclick="selectDetailPhoto(${idx}, event)">
+                    <img src="${escapeHtml(u)}" alt="${escapeHtml(displayTitle)} #${idx + 1}" referrerpolicy="no-referrer" loading="lazy" onerror="this.parentElement.style.display='none'" />
+                  </button>
+                `
+              )
+              .join("")}</div>`
+          : "";
+
+      document.getElementById("detailTitle").textContent = displayTitle;
+      document.getElementById("detailContent").innerHTML = `
+        <div class="detail-grid">
+          <div>
+            <div class="gallery-stage" id="detailGalleryStage" onclick="handleStageClick(event)">
+              ${renderImageMarkup(urls, displayTitle, "", "detailMainImg")}
+              ${navButtonsHtml}
+              ${counterAndFullBtn}
+            </div>
+            ${thumbsHtml}
+          </div>
+
+          <div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px; font-size:12px;">
+              <span class="pill-red">${escapeHtml(item.category || "")}</span>
+              <span class="status-badge">${escapeHtml(item.condition_grade || "Grade A")}</span>
+              <span class="status-badge">${escapeHtml(item.location_region || "Korea")}</span>
+            </div>
+            <div style="font-size:22px; font-weight:800; margin-bottom:12px;">${formatKrw(item.price_krw)}</div>
+            <div class="detail-desc">${escapeHtml(desc || "-")}</div>
+            <a href="${escapeAttr(waHref)}" target="_blank" rel="noopener noreferrer" class="btn btn-wa" style="width: 100%;">
+              Order via WhatsApp
+            </a>
+          </div>
+        </div>
+      `;
+
+      const stage = document.getElementById("detailGalleryStage");
+      if (stage) {
+        stage.addEventListener("touchstart", (e) => {
+          touchStartX = e.changedTouches[0].clientX;
+        }, { passive: true });
+        stage.addEventListener("touchend", (e) => {
+          const diff = e.changedTouches[0].clientX - touchStartX;
+          if (Math.abs(diff) > 40) {
+            stepPhoto(diff < 0 ? 1 : -1);
+          }
+        }, { passive: true });
+      }
+
+      document.getElementById("detailModal").classList.add("open");
+    }
+
+    function handleBackdropClick(event, modalId) {
+      if (event.target && event.target.id === modalId) {
+        closeModal(modalId);
+      }
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function escapeAttr(str) {
+      return String(str || "")
+        .replace(/\\/g, "\\\\")
+        .replace(/'/g, "\\'")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    window.addEventListener("keydown", (event) => {
+      const lbOpen = document.getElementById("photoLightbox").classList.contains("open");
+      const detailOpen = document.getElementById("detailModal").classList.contains("open");
+
+      if (event.key === "Escape") {
+        if (lbOpen) {
+          closeLightbox();
+          return;
+        }
+        document.querySelectorAll(".modal-backdrop.open").forEach((el) => {
+          el.classList.remove("open");
+        });
+      } else if ((lbOpen || detailOpen) && activeDetailUrls.length > 1) {
+        if (event.key === "ArrowLeft") {
+          stepPhoto(-1);
+        } else if (event.key === "ArrowRight") {
+          stepPhoto(1);
+        }
+      }
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      const headerChatBtn = document.getElementById("headerChatWaBtn");
+      if (headerChatBtn) {
+        headerChatBtn.href = buildAdminWhatsAppUrl();
+      }
+
+      const lbStage = document.getElementById("lightboxStage");
+      if (lbStage) {
+        lbStage.addEventListener("touchstart", (e) => {
+          touchStartX = e.changedTouches[0].clientX;
+        }, { passive: true });
+        lbStage.addEventListener("touchend", (e) => {
+          const diff = e.changedTouches[0].clientX - touchStartX;
+          if (Math.abs(diff) > 40) {
+            stepPhoto(diff < 0 ? 1 : -1);
+          }
+        }, { passive: true });
+      }
+
+      loadProducts();
+      setInterval(loadProducts, 60000);
+    });
+  </script>
+</body>
+</html>
